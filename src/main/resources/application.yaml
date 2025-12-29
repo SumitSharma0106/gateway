@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+order-service:
+  base-url: http://localhost:8081/internal/pickup
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+    enabled: true
+  metrics:
+    tags:
+      application: fedex-gateway
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%X{traceId:-}-%X{spanId:-}] %-5level %logger{36} - %msg%n"
